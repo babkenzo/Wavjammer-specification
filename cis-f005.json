@@ -1,0 +1,369 @@
+{
+  "profile": "0057:F005",
+  "source": "ThinkPad 760 logical attribute capture",
+  "capture_sha256": "6e6bb6d19fbd7fe2c43b5b0b91ff892459f1060ee35b7fe1659d588ec1c74b11",
+  "logical_bytes": 2048,
+  "attribute_stride": 2,
+  "number_format": "Integer fields are decimal. Names ending in _hex use hexadecimal strings. Null denotes an absent local field.",
+  "tuples": [
+    {
+      "offset_hex": "00",
+      "attribute_hex": "0000",
+      "code_hex": "01",
+      "payload_bytes": 2,
+      "name": "DEVICE",
+      "type_code": 13,
+      "wps": false,
+      "speed_code": 1,
+      "nominal_ns": 250,
+      "size_is_end_marker": true,
+      "usable_size_bytes": null
+    },
+    {
+      "offset_hex": "04",
+      "attribute_hex": "0008",
+      "code_hex": "15",
+      "payload_bytes": 36,
+      "name": "VERS_1",
+      "major": 4,
+      "minor": 1,
+      "vendor": "New Media Corporation",
+      "product": ".WAVjammer",
+      "additional_strings": 0
+    },
+    {
+      "offset_hex": "2A",
+      "attribute_hex": "0054",
+      "code_hex": "20",
+      "payload_bytes": 5,
+      "name": "MANFID",
+      "manufacturer_hex": "0057",
+      "product_hex": "F005",
+      "extra_bytes": 1
+    },
+    {
+      "offset_hex": "31",
+      "attribute_hex": "0062",
+      "code_hex": "21",
+      "payload_bytes": 3,
+      "name": "FUNCID",
+      "function_code": 0,
+      "post": false,
+      "expansion_rom": false,
+      "extra_bytes": 1
+    },
+    {
+      "offset_hex": "36",
+      "attribute_hex": "006C",
+      "code_hex": "1A",
+      "payload_bytes": 6,
+      "name": "CONFIG",
+      "address_bytes": 2,
+      "mask_bytes": 1,
+      "reserved_bytes": 0,
+      "last_hex": "07",
+      "cor_attribute_hex": "0100",
+      "presence_mask_hex": "01",
+      "subtuples": 0
+    },
+    {
+      "offset_hex": "3E",
+      "attribute_hex": "007C",
+      "code_hex": "1B",
+      "payload_bytes": 12,
+      "name": "CFTABLE_ENTRY",
+      "index_hex": "22",
+      "default": true,
+      "interface_local_hex": "01",
+      "features_hex": "18",
+      "address_lines": 10,
+      "bus_code": 2,
+      "range_start_bytes": 2,
+      "range_length_bytes": 1,
+      "ranges": [
+        {
+          "start_hex": "0380",
+          "ports": 16,
+          "end_hex": "038F"
+        }
+      ],
+      "irq_local": {
+        "level": true,
+        "pulse": false,
+        "share": false,
+        "special_mask": 0,
+        "mask_hex": "FFC0"
+      },
+      "misc_local": null,
+      "subtuples": 0,
+      "subtuple_end_offset_hex": "4B",
+      "post_terminator_bytes": 0
+    },
+    {
+      "offset_hex": "4C",
+      "attribute_hex": "0098",
+      "code_hex": "1B",
+      "payload_bytes": 11,
+      "name": "CFTABLE_ENTRY",
+      "index_hex": "20",
+      "default": false,
+      "interface_local_hex": null,
+      "features_hex": "08",
+      "address_lines": 10,
+      "bus_code": 2,
+      "range_start_bytes": 2,
+      "range_length_bytes": 1,
+      "ranges": [
+        {
+          "start_hex": "0388",
+          "ports": 4,
+          "end_hex": "038B"
+        },
+        {
+          "start_hex": "0000",
+          "ports": 16,
+          "end_hex": "000F"
+        }
+      ],
+      "irq_local": null,
+      "misc_local": null,
+      "subtuples": 0,
+      "subtuple_end_offset_hex": "58",
+      "post_terminator_bytes": 0
+    },
+    {
+      "offset_hex": "59",
+      "attribute_hex": "00B2",
+      "code_hex": "1B",
+      "payload_bytes": 11,
+      "name": "CFTABLE_ENTRY",
+      "index_hex": "21",
+      "default": false,
+      "interface_local_hex": null,
+      "features_hex": "08",
+      "address_lines": 10,
+      "bus_code": 2,
+      "range_start_bytes": 2,
+      "range_length_bytes": 1,
+      "ranges": [
+        {
+          "start_hex": "0388",
+          "ports": 4,
+          "end_hex": "038B"
+        },
+        {
+          "start_hex": "0530",
+          "ports": 16,
+          "end_hex": "053F"
+        }
+      ],
+      "irq_local": null,
+      "misc_local": null,
+      "subtuples": 0,
+      "subtuple_end_offset_hex": "65",
+      "post_terminator_bytes": 0
+    },
+    {
+      "offset_hex": "66",
+      "attribute_hex": "00CC",
+      "code_hex": "1B",
+      "payload_bytes": 8,
+      "name": "CFTABLE_ENTRY",
+      "index_hex": "01",
+      "default": false,
+      "interface_local_hex": null,
+      "features_hex": "08",
+      "address_lines": 10,
+      "bus_code": 2,
+      "range_start_bytes": 2,
+      "range_length_bytes": 1,
+      "ranges": [
+        {
+          "start_hex": "0000",
+          "ports": 16,
+          "end_hex": "000F"
+        }
+      ],
+      "irq_local": null,
+      "misc_local": null,
+      "subtuples": 0,
+      "subtuple_end_offset_hex": "6F",
+      "post_terminator_bytes": 0
+    },
+    {
+      "offset_hex": "70",
+      "attribute_hex": "00E0",
+      "code_hex": "1B",
+      "payload_bytes": 30,
+      "name": "CFTABLE_ENTRY",
+      "index_hex": "26",
+      "default": false,
+      "interface_local_hex": null,
+      "features_hex": "88",
+      "address_lines": 10,
+      "bus_code": 2,
+      "range_start_bytes": 2,
+      "range_length_bytes": 1,
+      "ranges": [
+        {
+          "start_hex": "0380",
+          "ports": 16,
+          "end_hex": "038F"
+        }
+      ],
+      "irq_local": null,
+      "misc_local": {
+        "octets": 2,
+        "max_twins": 0,
+        "speaker_audio": false,
+        "read_only": false,
+        "power_down": false,
+        "dma_request_code_under_release_7": 1,
+        "dma_width_code_under_release_7": 0,
+        "thermal_rating_present": false
+      },
+      "subtuples": 0,
+      "subtuple_end_offset_hex": "7B",
+      "post_terminator_bytes": 20
+    },
+    {
+      "offset_hex": "90",
+      "attribute_hex": "0120",
+      "code_hex": "1B",
+      "payload_bytes": 13,
+      "name": "CFTABLE_ENTRY",
+      "index_hex": "24",
+      "default": false,
+      "interface_local_hex": null,
+      "features_hex": "88",
+      "address_lines": 10,
+      "bus_code": 2,
+      "range_start_bytes": 2,
+      "range_length_bytes": 1,
+      "ranges": [
+        {
+          "start_hex": "0388",
+          "ports": 4,
+          "end_hex": "038B"
+        },
+        {
+          "start_hex": "0000",
+          "ports": 16,
+          "end_hex": "000F"
+        }
+      ],
+      "irq_local": null,
+      "misc_local": {
+        "octets": 2,
+        "max_twins": 0,
+        "speaker_audio": false,
+        "read_only": false,
+        "power_down": false,
+        "dma_request_code_under_release_7": 1,
+        "dma_width_code_under_release_7": 0,
+        "thermal_rating_present": false
+      },
+      "subtuples": 0,
+      "subtuple_end_offset_hex": "9E",
+      "post_terminator_bytes": 0
+    },
+    {
+      "offset_hex": "9F",
+      "attribute_hex": "013E",
+      "code_hex": "1B",
+      "payload_bytes": 13,
+      "name": "CFTABLE_ENTRY",
+      "index_hex": "25",
+      "default": false,
+      "interface_local_hex": null,
+      "features_hex": "88",
+      "address_lines": 10,
+      "bus_code": 2,
+      "range_start_bytes": 2,
+      "range_length_bytes": 1,
+      "ranges": [
+        {
+          "start_hex": "0388",
+          "ports": 4,
+          "end_hex": "038B"
+        },
+        {
+          "start_hex": "0530",
+          "ports": 16,
+          "end_hex": "053F"
+        }
+      ],
+      "irq_local": null,
+      "misc_local": {
+        "octets": 2,
+        "max_twins": 0,
+        "speaker_audio": false,
+        "read_only": false,
+        "power_down": false,
+        "dma_request_code_under_release_7": 1,
+        "dma_width_code_under_release_7": 0,
+        "thermal_rating_present": false
+      },
+      "subtuples": 0,
+      "subtuple_end_offset_hex": "AD",
+      "post_terminator_bytes": 0
+    },
+    {
+      "offset_hex": "AE",
+      "attribute_hex": "015C",
+      "code_hex": "1B",
+      "payload_bytes": 10,
+      "name": "CFTABLE_ENTRY",
+      "index_hex": "05",
+      "default": false,
+      "interface_local_hex": null,
+      "features_hex": "88",
+      "address_lines": 10,
+      "bus_code": 2,
+      "range_start_bytes": 2,
+      "range_length_bytes": 1,
+      "ranges": [
+        {
+          "start_hex": "0000",
+          "ports": 16,
+          "end_hex": "000F"
+        }
+      ],
+      "irq_local": null,
+      "misc_local": {
+        "octets": 2,
+        "max_twins": 0,
+        "speaker_audio": false,
+        "read_only": false,
+        "power_down": false,
+        "dma_request_code_under_release_7": 1,
+        "dma_width_code_under_release_7": 0,
+        "thermal_rating_present": false
+      },
+      "subtuples": 0,
+      "subtuple_end_offset_hex": "B9",
+      "post_terminator_bytes": 0
+    },
+    {
+      "offset_hex": "BA",
+      "attribute_hex": "0174",
+      "code_hex": "14",
+      "payload_bytes": 0,
+      "name": "NO_LINK"
+    },
+    {
+      "offset_hex": "BC",
+      "attribute_hex": "0178",
+      "code_hex": "FF",
+      "payload_bytes": null,
+      "name": "END"
+    }
+  ],
+  "primary_chain_bytes": 189,
+  "repeat_distance_logical": 1024,
+  "default_index_hex": "22",
+  "inherited_irq_mask_hex": "FFC0",
+  "last_actual_index_hex": "05",
+  "extra_entries_dma": "Interpretation under a later standard only. Untested.",
+  "outside_chain": "See CIS.md for register overlaps and repeats."
+}

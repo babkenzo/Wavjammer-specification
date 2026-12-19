@@ -4,11 +4,14 @@ All addresses, offsets, register values and masks in this document are hexadecim
 
 ## Enumeration and configuration
 
+See the [full CIS decode](CIS.md) and [machine-readable fields](cis-f005.json) for field boundaries, inherited features, the possible DMA extension and the repeated capture region. The table below summarizes the playback profile.
+
 **[C]** The captured card identifies as New Media Corporation .WAVjammer. Parse tuples at logical byte positions. In a conventional even-byte attribute mapping, logical byte n is at host window offset 2n. The configuration register address is already an attribute address. **Do not double it.** Reads in the configuration register area can overlap the address span of a long tuple. Respect tuple lengths and skip unused payload.
 
 | Logical offset | Tuple | Decoded facts |
 | --- | --- | --- |
-| 04 | VERS_1 | version 4.1, vendor and product text as above |
+| 00 | DEVICE | size terminator, no usable common-memory size |
+| 04 | VERS_1 | version fields 4 and 1, vendor and product text as above |
 | 2A | MANFID | manufacturer 0057, product F005, little-endian |
 | 31 | FUNCID | function 00 |
 | 36 | CONFIG | base 0100, first presence mask 01, last-index field 07 |
@@ -19,7 +22,7 @@ All addresses, offsets, register values and masks in this document are hexadecim
 | 70, 90, 9F, AE | additional entries | indices 26, 24, 25, 05 respectively. Outside this profile |
 | BA, BC | NO_LINK, END | end of the captured primary chain |
 
-The first four I/O descriptors have value CA. Their low five bits indicate ten address lines and the 16-bit transfer capability is set. Range lengths are encoded as size minus one. The zero base is interpreted as relocatable by the tested enabler **[S, H]**. The last-index field and actual entries disagree. An index bound of 07 would discard both working split layouts. Match complete entries by their low six index bits, verify descriptors and constrain reads to a bounded mapping. Treat truncation, overflow, loops and conflicting entries as errors. See the [PCMCIA CIS field guide](https://pcmcia-cs.sourceforge.net/ftp/doc/PCMCIA-PROG-4.html) **[R]**.
+All eight I/O descriptors have value CA. Their low five bits indicate ten address lines and the 16-bit transfer capability is set. Range lengths are encoded as size minus one. The zero base is interpreted as relocatable by the tested enabler **[S, H]**. The last-index field and actual entries disagree. An index bound of 07 would discard both working split layouts. Match complete entries by their low six index bits, verify descriptors and constrain reads to a bounded mapping. Treat truncation, overflow, loops and conflicting entries as errors. See the [PCMCIA CIS field guide](https://pcmcia-cs.sourceforge.net/ftp/doc/PCMCIA-PROG-4.html) **[R]**.
 
 ### Resource choices
 
@@ -30,7 +33,7 @@ The first four I/O descriptors have value CA. Their low five bits indicate ten a
 | 01 | 390 | none | 5 | **H** configuration only |
 | 22 | 380 | 388–38B within the same range | 7 | **C, S** combined, no physical test |
 
-**IRQ caveat.** The explicit mask at 22 excludes IRQ 5. Entries 20, 21 and 01 contain no local IRQ descriptor. Default inheritance may cause a generic allocator to reject IRQ 5. The IRQ 5 rows describe direct-controller results on the tested systems, not general allocation authority. Never override another owner's reservation. **[S]** Relocated 320, 340, 640, E80 and F40 passed software tests only. Ten-line decoding makes aliases a concern. Check both host decoding and actual bus behavior.
+**IRQ caveat.** The explicit mask at 22 excludes IRQ 5. Entries 20, 21 and 01 contain no local IRQ descriptor. Under the [standard inheritance rule](CIS.md#irq-declaration-and-inheritance), these entries inherit the same mask. A generic allocator may reject IRQ 5. The IRQ 5 rows describe direct-controller results on the tested systems, not general allocation authority. Never override another owner's reservation. **[S]** Relocated 320, 340, 640, E80 and F40 passed software tests only. Ten-line decoding makes aliases a concern. Check both host decoding and actual bus behavior.
 
 **[S]** A possible earlier product 0057:E005 uses a proposed data offset 08 instead of 00. Only a modified fixture was tested. Do not identify it as F005, enable the combined layout or assume its CIS matches. No other product is covered.
 

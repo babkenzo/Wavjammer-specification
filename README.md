@@ -1,6 +1,6 @@
 # WavJammer • PC Card interoperability specification
 
-**Draft 0.2 · New Media 0057:F005 · DOS playback and Ad Lib music**
+**Draft 0.3 · New Media 0057:F005 · DOS playback and Ad Lib music**
 
 A host writes blocks of PCM to a fixed I/O port. The card paces playback. A DOS application can discover the assigned resources through INT 2Fh and refill a block on an interrupt. The demonstrated path uses no host ISA DMA. This is a starting point for an independently written driver or a behaviorally compatible device.
 
@@ -8,11 +8,16 @@ A host writes blocks of PCM to a fixed I/O port. The card paces playback. A DOS 
 
 | If you are working on… | Read |
 | --- | --- |
+| Full F005 CIS, all eight configurations and their flags | [Tuple-by-tuple decode](CIS.md) · [Structured fields](cis-f005.json) |
 | Identification, resources, I/O ports and codec registers | [Card specification](CARD.md) |
 | Compatibility with existing DOS discovery routines | [Multiplex calls and packed table](DOS.md) |
 | A new enabler or streaming driver | [Driver re-implementation guide](DRIVER.md) |
 | A device model, FPGA or other endpoint | [Device re-implementation guide](DEVICE.md) |
 | Verification against software and real hardware | [Test plan and results](TESTS.md) · [Machine-readable vectors](vectors.json) |
+
+## What the CIS adds
+
+The [complete decode](CIS.md) covers the 189-byte primary chain and explains the repeat in the private capture. Four untested entries contain [a possible DMA declaration](CIS.md#miscellaneous-extension-and-the-dma-question) under a later standard. The verified playback path still uses CPU transfers.
 
 ## Measured on a ThinkPad 560
 
@@ -37,3 +42,8 @@ The 360, 560 and 760 ThinkPads provide configuration and listening evidence. The
 ## Suggested brief for an independent agent
 
 > Work in a new, isolated project using only this approved specification revision and separately approved public references. Record each input and design decision. Build an original test model and the 390h playback path first. Verify discovery, byte counts and recovery before attempting hardware. Treat proposed behavior as configurable until measured. Report contradictions and missing observations to the reviewer. Do not request or inspect prior source, disassembly, drivers, game files, patches, raw dumps or conversation history.
+
+## Contributors
+
+- [babkenzo](https://github.com/babkenzo) provided the card and test systems, directed the investigation and evaluated playback on the physical hardware.
+- **OpenAI Codex (ChatGPT)** contributed as an AI assistant to hardware testing, CIS decoding, interpretation of results, validation and preparation of this specification.
