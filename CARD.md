@@ -36,29 +36,32 @@ The first four I/O descriptors have value CA. Their low five bits indicate ten a
 
 ## Port map
 
-**[S, H]** The applications worked with these base and offset selections. Detailed access semantics below are software observations. Use byte accesses except where specified. Claim all 16 digital ports. Leave undocumented locations alone.
+**[S, H]** The applications worked with these base and offset selections. The [560 experiments](HARDWARE-560.md) directly tested the ports below. Use byte accesses except where specified. Claim all 16 digital ports. Leave undocumented locations alone.
 
 | Offset | At B=390 / B=530 | Direction | Purpose |
 | --- | --- | --- | --- |
-| 00 | 390 / 530 | W | F005 sequential PCM input. Repeated 16-bit writes to **the same port**. No increment of the port number |
+| 00 | 390 / 530 | R/W | F005 banked PCM storage. Byte and word access verified. Repeated 16-bit writes to **the same port**. No increment of the port number |
 | 04 | 394 / 534 | R/W | indexed codec address and mode. Bit 7 busy, bit 6 mode change, low nibble register number **[R, S]** |
 | 05 | 395 / 535 | R/W | selected codec register |
-| 06 | 396 / 536 | W | write 00 to acknowledge codec status. Detailed read bits unverified |
+| 06 | 396 / 536 | R/W | bit 0 was set at IRQ entry. Write 00 to acknowledge codec status |
 | 0E | 39E / 53E | R/W | card buffer status on read, commands on write |
 
 **Three independent address spaces matter.** Attribute 0100 configures the card. Direct port B+0E controls the buffer. Codec register 0E is selected through B+04 and accessed through B+05. A write to the wrong 0E changes a different subsystem.
 
-### Buffer protocol [S]
+### Buffer protocol [H]
 
-| Transaction at B+0E | Meaning to a host |
+[Measured on the 560](HARDWARE-560.md#bank-addressing). The F005 exposed two independent banks of 16,384 bytes at the same data port. Each bank wrapped after 8,192 words. Sequential reads and writes used the same host position. Consecutive bytes in a word were low then high. Preserve untouched bytes on partial byte writes.
+
+| Transaction at B+0E | Observed behavior |
 | --- | --- |
-| read AND 40 | nonzero qualifies a playback interrupt in one client family |
-| read AND 80 | page indication. Another client family uses a change to decide when to refill |
-| write 00 | observed on enable before codec probe. Full reset effects unknown |
-| write 02 if bit 7 clear, 03 if set | observed alignment step before initial filling |
-| write 04 | precedes **each** block transfer, including both initial blocks and refills |
+| read AND 40 | nonzero at every timed playback IRQ. Cleared after zero to B+06 |
+| read AND 80 | indicates host-visible bank. Alternated at serviced IRQs with codec interrupt output enabled |
+| write 00 | used at enable. Did not rewind or force phase zero in the stopped cursor test |
+| write 02 | phase and cursor unchanged in the stopped test. Used for alignment when phase already zero |
+| write 03 | toggled phase including on repeated writes while stopped, preserving the observed cursor |
+| write 04 | rewind the visible bank to its beginning. Phase unchanged. Repeat writes here before each new burst |
 
-Read and write fields need separate decoding. These observations do not establish that a command is a persistent latch, that reading is side-effect free, or which physical bank is being played. Word transfers appear as successive little-endian byte pairs at the software boundary. Byte cycles, partial endings, readback, wrap behavior, internal memory size and capture require measurement. The two-block host protocol does not prove the physical memory is two fixed-size banks.
+Treat read and write fields separately. Verify phase after changing it. A 04 command alone cannot be relied on to enqueue another bank. After an odd number of events, phase 80 survived stopping. A normal clear preserved phase. The bank audible at startup remains unconfirmed. With codec interrupt output disabled the codec still reported periodic bit 0, while card status remained 00 at all six sampled events.
 
 ### Indexed codec [S, R]
 
@@ -76,7 +79,7 @@ The accepted identity byte at index 0C is 8A **[H, S]**. This alone does not ide
 | 0C | identification | select and read 8A |
 | 0F then 0E | playback interval | low byte first, high byte last. Value is frames per block minus one |
 
-The format byte for this subset combines a rate code, 10 for stereo and 40 for 16-bit linear samples. Software selected 03, 07 and 0B for 11,025, 22,050 and 44,100 Hz respectively **[S]**. These rates are requests. Actual frequency, tolerances and sustained throughput on the card have not been measured.
+The format byte for this subset combines a rate code, 10 for stereo and 40 for 16-bit linear samples. Software selected 03, 07 and 0B for 11,025, 22,050 and 44,100 Hz respectively **[S]**. [Hardware IRQ intervals](irq560.csv) support those rate selections, including 5B for 44,100 Hz signed stereo. These are relative timer measurements. Audio frequency and fidelity still need independent measurement.
 
 | 11,025 Hz | Format byte | Bytes per frame | Proposed stream order [R, P] | Silence per frame |
 | --- | --- | --- | --- | --- |
@@ -87,4 +90,4 @@ The format byte for this subset combines a rate code, 10 for stereo and 40 for 1
 
 ### FM [H, R]
 
-Reserve 388–38B when FM is enabled. Target the standard Ad Lib pair with index write/status read at 388 and data write at 389. Maintain an independent index latch and support timer/status probing as well as audible synthesis. Follow [YM3812 bus timing](https://www.ardent-tool.com/datasheets/Yamaha_YM3812.pdf) and the [Ad Lib compatible host port convention](https://dosdays.co.uk/media/mediavision/Thunder%20Board/Thunder%20Board%20Programmers%20Reference.pdf#page=50). The second pair 38A–38B is reserved here. Extended synthesis modes and the precise chip identity are unverified. A game playing Ad Lib music proves nothing about its PCM configuration.
+Reserve 388–38B when FM is enabled. Target the standard Ad Lib pair with index write/status read at 388 and data write at 389. Maintain an independent index latch and support timer/status probing as well as audible synthesis. Follow [YM3812 bus timing](https://www.ardent-tool.com/datasheets/Yamaha_YM3812.pdf) and the [Ad Lib compatible host port convention](https://dosdays.co.uk/media/mediavision/Thunder%20Board/Thunder%20Board%20Programmers%20Reference.pdf#page=50). The second pair 38A–38B is reserved here. At 530 digital base, the FM timer responded with status 00, C0, 00 during a reset, timer 1 overflow and reset test **[H]**. Extended synthesis modes and the precise chip identity are unverified. A game playing Ad Lib music proves nothing about its PCM configuration.

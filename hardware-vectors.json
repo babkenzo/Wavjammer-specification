@@ -1,0 +1,54 @@
+{
+  "profile": "F005 ThinkPad 560",
+  "evidence": "H",
+  "notation": "All numbers decimal except values explicitly tagged hex. Host bank is card status bit 7. Bank 0 means bit 7 clear.",
+  "banks": {
+    "count": 2,
+    "bytes_each": 16384,
+    "word_period": 8192,
+    "rewind": 4,
+    "toggle_stopped": 3,
+    "stopped_write_word_seeds_hex": [
+      "2000",
+      "5000"
+    ],
+    "comparison_words_per_bank": 8192,
+    "mismatches": [
+      0,
+      0
+    ],
+    "partial_write_hex": "5A 69 78",
+    "read_after_rewind_hex": "5A 69 78 50 02 50 03 50"
+  },
+  "prime": {
+    "initial_phase_zero_controls_hex": "02 04 03 04 03",
+    "initial_phase_one_controls_hex": "03 04 03 04 03",
+    "instruction": "Transfer one full block immediately after each 04. Phase returns to zero."
+  },
+  "markers": {
+    "format_hex": "03",
+    "block_bytes": 1024,
+    "bank0_first_word_hex": "807B",
+    "bank1_first_word_hex": "807C",
+    "no_refill_first_words_hex": "807C 807B 807C 807B 807C 807B 807C",
+    "dac_first_bank": null
+  },
+  "irq": {
+    "entry_card_hex": "C0 40 C0 40",
+    "after_clear_card_hex": "80 00 80 00",
+    "clear_offset": 6,
+    "clear_value": 0,
+    "mono_codec_hex": "CD CC",
+    "stereo_codec_hex": "89 88",
+    "codec_order": "before clear, after clear"
+  },
+  "polling": {
+    "codec_interrupt_output": false,
+    "events": 6,
+    "mono_codec_hex": "CD CC",
+    "card_before_and_after_hex": "00 00"
+  },
+  "fm_timer": {
+    "status_hex": "00 C0 00"
+  }
+}

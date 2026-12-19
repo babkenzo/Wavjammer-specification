@@ -2,6 +2,10 @@
 
 Use [vectors.json](vectors.json) as **external input and expected output**, with the [evidence classes](EVIDENCE.md). All JSON numbers are decimal. The packed table and query strings are hexadecimal. There is no executable code or original audio in the fixture. Use independent test generation.
 
+## 560 follow-up [H]
+
+See the [measurement report](HARDWARE-560.md), [timing rows](irq560.csv) and [hardware vectors](hardware-vectors.json) for completed portions of M1–M5. The original [software vectors](vectors.json) retain the legacy two-burst behavior for regression testing. They do not specify correct bank selection.
+
 ## What has actually worked [H]
 
 | DOS host | Resources and result | Limits of the evidence |
@@ -21,18 +25,18 @@ These are historical outcomes. The tests below are a proposed independent qualif
 | C3 | Select 380h with IRQ 5, 530h without FM, or E005 for F005 combined | Reject for this profile |
 | D1 | For each discovery case call 00h, 01h, 0Ah and 10h, with zero then nonzero input sentinels | Signature, table and registers match. Check post-return state. Only pointer contents, never fixed pointer addresses, are compared |
 | D2 | Unknown multiplex ID or unsupported function. Install a later handler, then request unload | Chain unrelated requests. Refuse unsafe unload. No dangling table pointer |
-| P1 | For each audio case, supply two distinct blocks, then two more on two qualified IRQs | Verify format, count low then high, 2N bytes initially, N per IRQ and exact payload order. No host DMA writes |
+| P1 | For each audio case, supply two distinct blocks, then two more on two qualified IRQs | Verify format, count low then high, 2N bytes initially in two explicitly selected banks, N per IRQ and exact host payload order. No host DMA writes |
 | P2 | Feed each control status independently at startup and again on an IRQ invocation | Compare alignment and two 04h strobes. Bit 6 determines refill in this client model even when bit 7 is unchanged |
 | P3 | Supply zero length, partial frame, odd byte count or an overflowing count | Reject before streaming. No silent truncation |
 | P4 | Hold busy or calibration indefinitely, suppress IRQs, force continuous IRQ or remove device in a model | Bounded failure and cleanup. No infinite wait, stale DMA ownership or unbounded interrupt loop |
 | F1 | Exercise an Ad Lib timer probe and an original quiet test note while starting and stopping PCM | Independent FM and PCM index latches. PCM traffic cannot change FM address selection |
 
-### Worked transaction [S, P]
+### Legacy client transaction [S, P]
 
 Use B=0390h, 11,025 Hz U8 mono, N=1,024 and synthetic initial status 40h. This is a normalized transaction checklist, not a full bus capture. Complete readiness, muting and interrupt setup as in the [driver guide](DRIVER.md).
 
 1. Expect codec format 03h and count 03FFh, including low FFh and high 03h at the indexed count registers.
-2. Expect control 02h at 039Eh. Write 04h there before the first 512 words to 0390h. Write 04h again before the next 512 words. Enable playback.
+2. For this legacy client only, expect control 02h at 039Eh. Write 04h there before the first 512 words to 0390h. Write 04h again before the next 512 words. This can overwrite the same bank. For new drivers insert 03h before the second rewind and another 03h after the second fill. Enable playback.
 3. For a qualified IRQ, expect status clear at 0396h, host completion, control 04h at 039Eh, then 512 words to 0390h. Two accepted IRQs bring total payload to 4,096 bytes. For a call with synthetic status 80h, this client emits no sound-port writes.
 4. The nominal steady-state period is 92.880 ms. The simulated status inputs cannot establish that the hardware generated an IRQ, its width, or the first interval after start.
 

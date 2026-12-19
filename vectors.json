@@ -1,5 +1,5 @@
 {
-  "profile": "F005 playback 0.1",
+  "profile": "F005 playback 0.2",
   "units": "JSON integers are decimal. Packed table and register strings are hexadecimal. Query lists are AX BX CX DX SI DI.",
   "discovery": [
     {
@@ -213,5 +213,6 @@
       ],
       "refill_on_irq": true
     }
-  ]
+  ],
+  "control_scope": "Legacy software behavior only. For measured bank handling see hardware-vectors.json."
 }
