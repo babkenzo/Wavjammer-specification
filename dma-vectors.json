@@ -1,0 +1,128 @@
+{
+  "scope": "Synthetic DOS software tests only. No physical DMA. IDs, masks, flags and function codes are hex strings. Counts, socket, IRQ and channel numbers are decimal.",
+  "helper_gate": [
+    {
+      "helper": false,
+      "ordinary": false,
+      "dma": false
+    },
+    {
+      "helper": true,
+      "capabilities": "0000",
+      "ordinary": true,
+      "dma": false
+    },
+    {
+      "helper": true,
+      "capabilities": "0008",
+      "ordinary": true,
+      "dma": true
+    }
+  ],
+  "product_byte_E0_dma": "rejected",
+  "product_byte_F0": [
+    {
+      "ordinary": "22",
+      "dma": "26",
+      "example_base": "380",
+      "ordinary_flags": "13",
+      "dma_flags": "1B"
+    },
+    {
+      "ordinary": "20",
+      "dma": "24",
+      "example_base": "390",
+      "ordinary_flags": "13",
+      "dma_flags": "1B"
+    },
+    {
+      "ordinary": "21",
+      "dma": "25",
+      "example_base": "530",
+      "ordinary_flags": "13",
+      "dma_flags": "1B"
+    },
+    {
+      "ordinary": "01",
+      "dma": "05",
+      "example_base": "390",
+      "ordinary_flags": "11",
+      "dma_flags": "19"
+    }
+  ],
+  "table_word_at_10": "FFFF",
+  "service": {
+    "socket": 1,
+    "irq": 7,
+    "request_dma": {
+      "function": "AF3A",
+      "bytes": 6,
+      "acceptable_mask": "FFFF",
+      "attributes": "04",
+      "assigned_if_success": 3
+    },
+    "configuration_attributes": {
+      "ordinary": "0002",
+      "dma": "0042"
+    },
+    "refusal_status": "20",
+    "functions_AL": {
+      "ordinary_success": [
+        "1F",
+        "20",
+        "30"
+      ],
+      "dma_refusal": [
+        "1F",
+        "20",
+        "3A",
+        "1C",
+        "1B"
+      ],
+      "dma_success": [
+        "1F",
+        "20",
+        "3A",
+        "30"
+      ],
+      "dma_teardown": [
+        "1E",
+        "3B",
+        "1C",
+        "1B"
+      ]
+    },
+    "runs": [
+      {
+        "refusals": 0,
+        "configured_index": "26",
+        "helper_result": "0000",
+        "released_channel": 3
+      },
+      {
+        "refusals": 1,
+        "configured_index": "24",
+        "helper_result": "0000",
+        "released_channel": 3
+      },
+      {
+        "refusals": 2,
+        "configured_index": "25",
+        "helper_result": "0000",
+        "released_channel": 3
+      },
+      {
+        "refusals": 3,
+        "configured_index": "05",
+        "helper_result": "0000",
+        "released_channel": 3
+      },
+      {
+        "refusals": 4,
+        "configured_index": null,
+        "helper_result": "3A20",
+        "released_channel": null
+      }
+    ]
+  }
+}

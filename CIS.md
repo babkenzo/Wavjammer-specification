@@ -2,7 +2,7 @@
 
 **Scope [C]** · New Media .WAVjammer, manufacturer 0057h, product F005h, one ThinkPad 760 capture. The [structured decode](cis-f005.json) gives all 15 top-level tuples in encounter order, including the eight configuration entries. The primary chain occupies **189 logical bytes** of the 2,048-byte capture. The [evidence record](EVIDENCE.md) identifies the private source by SHA-256. This is an interface description for independent development. No ROM image or raw capture is supplied.
 
-**For drivers.** The tested split configurations are index 20h at digital base 390h and index 21h at 530h, both with FM at 388h and IRQ 5. The CIS also contains four entries with a possible DMA-related extension. No test established a DMA transfer. Continue using the [verified CPU transfer path](DRIVER.md) for these two tested configurations.
+**For drivers.** The tested split configurations are index 20h at digital base 390h and index 21h at 530h, both with FM at 388h and IRQ 5. The CIS also contains four entries selected by the [original DMA client](DMA.md). No test established a DMA transfer. Continue using the [verified CPU transfer path](DRIVER.md) for these two tested configurations.
 
 ## How to read the tables
 
@@ -110,6 +110,8 @@ The extension appears at 79–7A, 9C–9D, AB–AC and B7–B8. The four extende
 | --- | --- | --- |
 | First byte 80 | Extension set, all seven lower bits zero | No additional identical cards, speaker waveform flag clear, read-only and power-down flags clear, reserved bit clear |
 | Second byte 04 | Extension clear, bits 3–2 = 1, bit 4 = 0, remaining bits zero | [DMA request on SPKR# with 8-bit transfers](https://0x04.net/~mwk/doc/pcmcia/volumes/04-me-70.pdf#page=102). No thermal-rating bytes follow |
+
+**Software corroboration [S].** The [DOS DMA investigation](DMA.md) independently connects all four indices with `/COMP=DMA`, an AF3Ah channel request and an AF30h configuration request with DMA enabled. The DOS helper's request attributes agree with the later decode.
 
 **Interpretation limit.** This is a later standard's reading of two observed fields. The older version pair, absence of electrical measurements and lack of a tested DMA-capable socket configuration leave actual support unresolved. The speaker waveform flag concerns the PC Card pin, independent of analog audio output. Do not infer an ISA DMA channel, Sound Blaster support or a working DMA driver from this extension. A future experiment would need independent confirmation of card and socket signaling. No such experiment was performed for this decode.
 

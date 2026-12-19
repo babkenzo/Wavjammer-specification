@@ -4,7 +4,7 @@ All addresses, offsets, register values and masks in this document are hexadecim
 
 ## Enumeration and configuration
 
-See the [full CIS decode](CIS.md) and [machine-readable fields](cis-f005.json) for field boundaries, inherited features, the possible DMA extension and the repeated capture region. The table below summarizes the playback profile.
+See the [full CIS decode](CIS.md) and [machine-readable fields](cis-f005.json) for field boundaries, inherited features, the [DMA profiles selected by the DOS client](DMA.md) and the repeated capture region. The table below summarizes the playback profile.
 
 **[C]** The captured card identifies as New Media Corporation .WAVjammer. Parse tuples at logical byte positions. In a conventional even-byte attribute mapping, logical byte n is at host window offset 2n. The configuration register address is already an attribute address. **Do not double it.** Reads in the configuration register area can overlap the address span of a long tuple. Respect tuple lengths and skip unused payload.
 

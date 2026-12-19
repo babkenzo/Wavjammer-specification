@@ -2,6 +2,8 @@
 
 Start with the [F005 interface](CARD.md) and the [evidence boundary](EVIDENCE.md). This is a proposed engineering procedure **[P]** using the documented **[C, H, S, R]** interface. A first milestone is one quiet, repeatable, 11,025 Hz mono stream at 390h with IRQ 5, followed by concurrent FM. Use a disposable test session with external volume at minimum.
 
+This procedure uses CPU transfers. For a host that can route 16-bit PC Card DMA, the [separate DMA investigation](DMA.md) covers resource negotiation and the remaining hardware tests. The playback sequence below has only been validated for the CPU path.
+
 ## 1. Acquire resources once
 
 Choose one owner. With a PC Card stack, request configuration and resources through it. In standalone DOS, use a supported socket controller directly only when no services or other driver own it. If a compatible provider is already active, consume its [DOS queries](DOS.md) instead of reprogramming the socket.

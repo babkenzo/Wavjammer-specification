@@ -364,6 +364,6 @@
   "default_index_hex": "22",
   "inherited_irq_mask_hex": "FFC0",
   "last_actual_index_hex": "05",
-  "extra_entries_dma": "Interpretation under a later standard only. Untested.",
+  "extra_entries_dma": "The four entries match the DOS DMA selection in software tests. See DMA.md for the later standard interpretation. No physical DMA transfer verified.",
   "outside_chain": "See CIS.md for register overlaps and repeats."
 }

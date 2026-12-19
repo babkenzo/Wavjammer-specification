@@ -1,6 +1,6 @@
 # WavJammer • PC Card interoperability specification
 
-**Draft 0.3 · New Media 0057:F005 · DOS playback and Ad Lib music**
+**Draft 0.4 · New Media 0057:F005 · DOS playback and Ad Lib music**
 
 A host writes blocks of PCM to a fixed I/O port. The card paces playback. A DOS application can discover the assigned resources through INT 2Fh and refill a block on an interrupt. The demonstrated path uses no host ISA DMA. This is a starting point for an independently written driver or a behaviorally compatible device.
 
@@ -9,6 +9,7 @@ A host writes blocks of PCM to a fixed I/O port. The card paces playback. A DOS 
 | If you are working on… | Read |
 | --- | --- |
 | Full F005 CIS, all eight configurations and their flags | [Tuple-by-tuple decode](CIS.md) · [Structured fields](cis-f005.json) |
+| DMA support, DOS channel requests and compatible hosts | [DMA investigation](DMA.md) · [Software test cases](dma-vectors.json) |
 | Identification, resources, I/O ports and codec registers | [Card specification](CARD.md) |
 | Compatibility with existing DOS discovery routines | [Multiplex calls and packed table](DOS.md) |
 | A new enabler or streaming driver | [Driver re-implementation guide](DRIVER.md) |
@@ -17,7 +18,7 @@ A host writes blocks of PCM to a fixed I/O port. The card paces playback. A DOS 
 
 ## What the CIS adds
 
-The [complete decode](CIS.md) covers the 189-byte primary chain and explains the repeat in the private capture. Four untested entries contain [a possible DMA declaration](CIS.md#miscellaneous-extension-and-the-dma-question) under a later standard. The verified playback path still uses CPU transfers.
+The [complete decode](CIS.md) covers the 189-byte primary chain and explains the repeat in the private capture. The original DOS client selects all four extended configurations with `/COMP=DMA`. The [DMA investigation](DMA.md) traces the request through NMCUTIL to DOS Card Services and explains why a channel grant still needs a physical playback test. The verified driver uses CPU transfers.
 
 ## Measured on a ThinkPad 560
 

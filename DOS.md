@@ -36,6 +36,10 @@ Only a 19-byte prefix is specified. The offsets below are hexadecimal byte offse
 
 The tested provider combines 01 for digital, 02 when FM is present and 10 for the F005 path. Treat those bit meanings as a compatibility convention. Report 13 with FM and 11 without. The host computes absolute **control = DX + SI** and **data = DX + DI**. A zero data offset is valid. A zero control offset would collide with that data port.
 
+### Extended profiles
+
+The original client adds flag 08h at table construction for DMA indices. See [DOS negotiation](DMA.md#dos-negotiation) for the separate New Media helper and the difference between the internal channel result and the public table. CPU-only providers should leave this bit clear.
+
 ## Worked queries
 
 | Layout | 0A returns AX BX CX DX SI DI | 10 returns AX BX CX DX SI DI |
