@@ -1,0 +1,217 @@
+{
+  "profile": "F005 playback 0.1",
+  "units": "JSON integers are decimal. Packed table and register strings are hexadecimal. Query lists are AX BX CX DX SI DI.",
+  "discovery": [
+    {
+      "evidence": "S",
+      "socket": 0,
+      "base": 912,
+      "irq": 5,
+      "fm": 904,
+      "index": 32,
+      "table_hex": "01 00 00 01 13 00 00 00 90 03 0E 00 00 00 88 03 FF FF 05",
+      "query_0A": "0AFF 0101 1305 0390 000E 0000",
+      "query_10": "10FF C500 0013 0390 000E 0000"
+    },
+    {
+      "evidence": "S",
+      "socket": 0,
+      "base": 1328,
+      "irq": 5,
+      "fm": 904,
+      "index": 33,
+      "table_hex": "01 00 00 01 13 00 00 00 30 05 0E 00 00 00 88 03 FF FF 05",
+      "query_0A": "0AFF 0101 1305 0530 000E 0000",
+      "query_10": "10FF C500 0013 0530 000E 0000"
+    },
+    {
+      "evidence": "S",
+      "socket": 0,
+      "base": 912,
+      "irq": 5,
+      "fm": null,
+      "index": 1,
+      "table_hex": "01 00 00 01 11 00 00 00 90 03 0E 00 00 00 FF FF FF FF 05",
+      "query_0A": "0AFF 0101 1105 0390 000E 0000",
+      "query_10": "10FF C500 0011 0390 000E 0000"
+    },
+    {
+      "evidence": "S",
+      "socket": 0,
+      "base": 896,
+      "irq": 7,
+      "fm": 904,
+      "index": 34,
+      "table_hex": "01 00 00 01 13 00 00 00 80 03 0E 00 00 00 88 03 FF FF 07",
+      "query_0A": "0AFF 0101 1307 0380 000E 0000",
+      "query_10": "10FF C700 0013 0380 000E 0000"
+    },
+    {
+      "evidence": "S",
+      "socket": 1,
+      "base": 912,
+      "irq": 5,
+      "fm": 904,
+      "index": 32,
+      "table_hex": "01 01 00 01 13 00 00 00 90 03 0E 00 00 00 88 03 FF FF 05",
+      "query_0A": "0AFF 0101 1305 0390 000E 0000",
+      "query_10": "10FF C500 0013 0390 000E 0000"
+    }
+  ],
+  "audio": [
+    {
+      "evidence": "P",
+      "format": 3,
+      "rate_hz": 11025,
+      "channels": 1,
+      "sample_bytes": 1,
+      "block_bytes": 1024,
+      "frames": 1024,
+      "low_0F": 255,
+      "high_0E": 3,
+      "prime_bytes": 2048,
+      "refill_words": 512,
+      "period_us": 92880
+    },
+    {
+      "evidence": "P",
+      "format": 3,
+      "rate_hz": 11025,
+      "channels": 1,
+      "sample_bytes": 1,
+      "block_bytes": 2048,
+      "frames": 2048,
+      "low_0F": 255,
+      "high_0E": 7,
+      "prime_bytes": 4096,
+      "refill_words": 1024,
+      "period_us": 185760
+    },
+    {
+      "evidence": "P",
+      "format": 19,
+      "rate_hz": 11025,
+      "channels": 2,
+      "sample_bytes": 1,
+      "block_bytes": 1024,
+      "frames": 512,
+      "low_0F": 255,
+      "high_0E": 1,
+      "prime_bytes": 2048,
+      "refill_words": 512,
+      "period_us": 46440
+    },
+    {
+      "evidence": "P",
+      "format": 19,
+      "rate_hz": 11025,
+      "channels": 2,
+      "sample_bytes": 1,
+      "block_bytes": 2048,
+      "frames": 1024,
+      "low_0F": 255,
+      "high_0E": 3,
+      "prime_bytes": 4096,
+      "refill_words": 1024,
+      "period_us": 92880
+    },
+    {
+      "evidence": "P",
+      "format": 67,
+      "rate_hz": 11025,
+      "channels": 1,
+      "sample_bytes": 2,
+      "block_bytes": 1024,
+      "frames": 512,
+      "low_0F": 255,
+      "high_0E": 1,
+      "prime_bytes": 2048,
+      "refill_words": 512,
+      "period_us": 46440
+    },
+    {
+      "evidence": "P",
+      "format": 67,
+      "rate_hz": 11025,
+      "channels": 1,
+      "sample_bytes": 2,
+      "block_bytes": 2048,
+      "frames": 1024,
+      "low_0F": 255,
+      "high_0E": 3,
+      "prime_bytes": 4096,
+      "refill_words": 1024,
+      "period_us": 92880
+    },
+    {
+      "evidence": "P",
+      "format": 83,
+      "rate_hz": 11025,
+      "channels": 2,
+      "sample_bytes": 2,
+      "block_bytes": 1024,
+      "frames": 256,
+      "low_0F": 255,
+      "high_0E": 0,
+      "prime_bytes": 2048,
+      "refill_words": 512,
+      "period_us": 23220
+    },
+    {
+      "evidence": "P",
+      "format": 83,
+      "rate_hz": 11025,
+      "channels": 2,
+      "sample_bytes": 2,
+      "block_bytes": 2048,
+      "frames": 512,
+      "low_0F": 255,
+      "high_0E": 1,
+      "prime_bytes": 4096,
+      "refill_words": 1024,
+      "period_us": 46440
+    }
+  ],
+  "control": [
+    {
+      "evidence": "S",
+      "status": 0,
+      "initial_control": [
+        2,
+        4,
+        4
+      ],
+      "refill_on_irq": false
+    },
+    {
+      "evidence": "S",
+      "status": 64,
+      "initial_control": [
+        2,
+        4,
+        4
+      ],
+      "refill_on_irq": true
+    },
+    {
+      "evidence": "S",
+      "status": 128,
+      "initial_control": [
+        3,
+        4,
+        4
+      ],
+      "refill_on_irq": false
+    },
+    {
+      "evidence": "S",
+      "status": 192,
+      "initial_control": [
+        3,
+        4,
+        4
+      ],
+      "refill_on_irq": true
+    }
+  ]
+}

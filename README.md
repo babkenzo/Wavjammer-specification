@@ -1,0 +1,33 @@
+# WavJammer • PC Card interoperability specification
+
+**Draft 0.1 · New Media 0057:F005 · DOS playback and Ad Lib music**
+
+A host writes blocks of PCM to a fixed I/O port. The card paces playback. A DOS application can discover the assigned resources through INT 2Fh and refill a block on an interrupt. The demonstrated path uses no host ISA DMA. This is a starting point for an independently written driver or a behaviorally compatible device.
+
+**Start with [evidence and implementation separation](EVIDENCE.md).** The specification combines a physical CIS capture, historical hardware tests, software observations and proposed engineering choices. It is not a certification of clean provenance or legal clearance. A reviewer should approve the inputs before a separate implementation team or agent receives them.
+
+| If you are working on… | Read |
+| --- | --- |
+| Identification, resources, I/O ports and codec registers | [Card specification](CARD.md) |
+| Compatibility with existing DOS discovery routines | [Multiplex calls and packed table](DOS.md) |
+| A new enabler or streaming driver | [Driver re-implementation guide](DRIVER.md) |
+| A device model, FPGA or other endpoint | [Device re-implementation guide](DEVICE.md) |
+| Verification against software and real hardware | [Test plan and results](TESTS.md) · [Machine-readable vectors](vectors.json) |
+
+## First target
+
+| Resource | Start here | Alternative |
+| --- | --- | --- |
+| Configuration index | 20h | 21h |
+| Digital window | 390h–39Fh | 530h–53Fh |
+| PCM data / card control | 390h / 39Eh | 530h / 53Eh |
+| Codec index / data / status | 394h / 395h / 396h | 534h / 535h / 536h |
+| FM and interrupt | 388h–38Bh, IRQ 5 | same |
+
+Begin with 11,025 Hz unsigned 8-bit mono. For a 1,024-byte block program 1,023 as the codec count and issue 512 word writes per block. Prime two blocks. For stereo or 16-bit playback, recompute the count in **frames** while continuing to send every **byte**.
+
+The 360, 560 and 760 ThinkPads provide configuration and listening evidence. Physical page ownership, exact IRQ timing, buffer capacity, capture, extended FM and electrical behavior are open. The [measurement plan](TESTS.md#measurements-needed-on-an-original-card) identifies the next experiments. A new product should use its own identity with an enabler aware of that identity.
+
+## Suggested brief for an independent agent
+
+> Work in a new, isolated project using only this approved specification revision and separately approved public references. Record each input and design decision. Build an original test model and the 390h playback path first. Verify discovery, byte counts and recovery before attempting hardware. Treat proposed behavior as configurable until measured. Report contradictions and missing observations to the reviewer. Do not request or inspect prior source, disassembly, drivers, game files, patches, raw dumps or conversation history.
