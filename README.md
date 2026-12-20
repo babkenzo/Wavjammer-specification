@@ -47,4 +47,4 @@ The 360, 560 and 760 ThinkPads provide configuration and listening evidence. The
 ## Contributors
 
 - [babkenzo](https://github.com/babkenzo) provided the card and test systems, directed the investigation and evaluated playback on the physical hardware.
-- **OpenAI Codex (ChatGPT)** contributed as an AI assistant to hardware testing, CIS decoding, interpretation of results, validation and preparation of this specification.
+- **OpenAI Codex (ChatGPT)** assisted with hardware testing, decoded the CIS, and tested DOS DMA requests in an emulator. It also researched controller compatibility and helped write and verify this specification, including the [DMA investigation](DMA.md).
