@@ -89,6 +89,30 @@ A Windows installation file, WJNMC.INF, lists DMA 1, IRQ 7, 530h–537h and 388h
 
 ## Host assessment
 
+### ThinkPad 360CE and 760LD
+
+**Practical result [S, R, P].** Both archived IBM DOS Card Services builds reject the DMA calls used by this client. No documented PC Card DMA path has been established for either controller. The physical routing on both boards remains unverified.
+
+| System | Controller evidence | DOS Card Services examined |
+| --- | --- | --- |
+| [360CE](https://macdat.net/files/pdf/ibm/psref/thinkpad_360cse_360ce.pdf#page=1) | Ricoh RF5C366, one dual-socket controller. IBM service tip DEDN-3EUM8P lists the 360 family together. | IBMDOSCS.SYS 2.21, Card Services 2.10 |
+| [760LD](https://www.infania.net/misc/psref/twbook.pdf#page=65) | Owner reports two Ricoh RF5C266 single-socket controllers in the machine under study. Board revision and IC markings have not been independently checked. | IBMDOSCS.SYS 3.15 |
+
+The [secondary controller list](https://ardent-tool.com/misc/pcmcia_thinkpads.html) agrees on the 360 but groups the 760LD with IBM Zipang. The IBM service tip above only identifies the 760 E series in its controller table. The owner's report is the working identification for this LD. Check the individual board before generalizing to other 760s.
+
+IBM specifies PCMCIA 2.1 for both models. [PC Card DMA was added in 1995](https://www.edn.com/edn-access-06-08-95-ics-and-reference-designs-speed-pc-card-developmen/). A 2.1 rating does not establish support for that extension. The [Ricoh data sheet](https://datasheet4u.com/pdf/346610/RF5C296.pdf#page=5) advertises DMA on the later RF5C296/396 family. The [Sycard PCCtest manual, §2.6](https://manualzilla.com/doc/5941717/user-s-manual---sycard-technology) lists that family for DMA testing and covers the RF5C266/366 separately for ordinary tests. Neither source establishes DMA on the earlier pair. No definitive original RF5C266/366 DMA register description or board-level schematic was located.
+
+**Offline check [S].** In isolated 16-bit emulation, enter each archived driver's Card Services dispatcher with AF3Ah and AF3Bh separately, CX = 6 and a synthetic DMA packet. Both calls reach the unsupported-function result [15h](https://www.edm2.com/index.php/Input/Output_Device_Driver_Reference/PCMCIA_Architecture) in both builds. As positive controls, AF20h and AF30h each reach recognized handlers. The test stops at dispatch or error return, before any hardware operation. It establishes a limitation of these specific builds. It cannot measure the controller or identify the driver currently loaded on any laptop.
+
+| Archived build | SHA-256 |
+| --- | --- |
+| 2.21 | `ea5ee4d04c046d9b8d99db8d9aee25ca0e6c82c0c34cbdab8e8dcad6bc5bad69` |
+| 3.15 | `ae6a1ba9304f829c07b5711e6651f50e68360a7da0b7db0d040095168926c745` |
+
+**Wiring check still needed [P].** Identify the planar and controller markings. For each socket, trace [pin 62 (SPKR#) and pin 61 (REG#)](https://www.edn.com/pcmcia-card-pc-card-pin-designations-i-o-mode/) to the controller. Establish whether that controller can interpret SPKR# as DREQ# and return a DMA acknowledge cycle. Then check the host-side DRQ, DACK# and terminal-count path at the ISA interface using the correct pinout and board schematic or unpowered continuity measurements. A connected speaker pin or a working IRQ alone cannot establish any of those functions. Direct controller programming could bypass the IBM software limitation only if the necessary hardware exists.
+
+### Other hosts
+
 **Original ThinkPad 560 and 560E.** The [ThinkPad controller list](https://ardent-tool.com/misc/pcmcia_thinkpads.html) identifies a Cirrus Logic CL-PD6729. Its [Device Capability Byte A, page 69](https://pcmcia-cs.sourceforge.net/specs/pd6729db.pdf#page=69) has Slave DMA fixed at zero (extended index 36h, byte bit 3, overall bit 19). Its [pin description, page 13](https://pcmcia-cs.sourceforge.net/specs/pd6729db.pdf#page=13) provides no documented DREQ# route on the speaker input. There is no supported route identified for this combination. The model lookup is provisional until the particular machine's controller and board revision are checked. ExCA identification alone cannot verify the wiring. The 560X/Z and different 760 variants require separate checks.
 
 **Useful comparison for a bench host.** A [PD6722 with the connections in Figure 16](https://0x04.net/~mwk/doc/intel/24936901.pdf#page=98) documents the relevant feature. Its IRQ10 and IRQ9 pins can become ISA DRQ and DACK# lines, with terminal count through the VPP_VALID# pin. The board must actually connect them. See [Extension Control 1](https://0x04.net/~mwk/doc/intel/24936901.pdf#page=79) and [§15.4](https://0x04.net/~mwk/doc/intel/24936901.pdf#page=99). On **this controller** the SPKR# selector is 11 binary in bits 7–6, whereas the CIS uses 01 binary in bits 3–2. The socket must be in I/O mode, conflicting speaker/LED functions disabled and DMA routing enabled. Do not copy this controller's register settings to a PD6729 or a different bridge. A chip name alone is insufficient to recommend a particular laptop or adapter.
